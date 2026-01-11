@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="SG Pro - Sistema de Gestão Professional">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SG Pro">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <title>SG Pro - Sistema de Gestão</title>
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="logo">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="48" rx="12" fill="#4F46E5"/>
+                            <path d="M14 16h20v4H14v-4zm0 6h20v4H14v-4zm0 6h14v4H14v-4z" fill="white"/>
+                            <circle cx="34" cy="34" r="10" fill="#10B981"/>
+                            <path d="M32 34l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h1>SG Pro</h1>
+                    <p>Sistema de Gestão Professional</p>
+                </div>
+                <form id="login-form" class="login-form" method="POST" action="javascript:void(0);">
+                    <div class="form-group">
+                        <label for="username">Usuário</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="username" name="username" placeholder="Digite seu usuário" required autocomplete="username" aria-label="Nome de usuário">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" name="password" placeholder="Digite sua senha" required autocomplete="current-password" aria-label="Senha">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0110 0v4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+                        <span class="btn-text">Entrar</span>
+                        <span class="btn-loading hidden">
+                            <svg class="spinner-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+                                <path d="M12 2a10 10 0 019.95 9" stroke-linecap="round"/>
+                            </svg>
+                            A entrar...
+                        </span>
+                    </button>
+                    <div id="login-error" class="error-message hidden"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main App Screen -->
+        <div id="main-screen" class="screen">
+            <!-- Sidebar Overlay -->
+            <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo-small">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="#4F46E5"/>
+                            <path d="M8 10h16v3H8v-3zm0 5h16v3H8v-3zm0 5h10v3H8v-3z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span class="app-name">SG Pro</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" data-page="dashboard" class="nav-item active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" data-page="products" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+                            <line x1="7" y1="7" x2="7.01" y2="7"/>
+                        </svg>
+                        <span>Produtos</span>
+                    </a>
+                    <a href="#" data-page="sales" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                        </svg>
+                        <span>Vendas</span>
+                    </a>
+                    <a href="#" data-page="expenses" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                        </svg>
+                        <span>Despesas</span>
+                    </a>
+                    <a href="#" data-page="reports" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        <span>Relatórios</span>
+                    </a>
+                    <a href="#" data-page="users" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                        <span>Usuários</span>
+                    </a>
+                    <a href="#" data-page="logs" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                        <span>Registros</span>
+                    </a>
+                    <a href="#" id="nav-backup" class="nav-item" data-action="backup">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+                        </svg>
+                        <span>Backup/Sync</span>
+                    </a>
+                    <a href="#" id="nav-install" class="nav-item install-nav-item hidden" data-action="install">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>Instalar App</span>
+                    </a>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">A</div>
+                        <div class="user-details">
+                            <span class="user-name">Admin</span>
+                            <span class="user-role">Administrador</span>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="btn-logout" title="Sair">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                            <polyline points="16,17 21,12 16,7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Mobile Header -->
+            <header id="mobile-header" class="mobile-header hidden">
+                <button id="menu-toggle" class="menu-toggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <div id="connection-status" class="connection-status online">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main id="main-content" class="main-content">
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page active">
+                    <div class="page-header">
+                        <h2>Dashboard</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="new-sale-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Nova Venda
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-icon revenue">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="1" x2="12" y2="23"/>
+                                        <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Receitas</span>
+                                    <span class="stat-value" id="stat-revenue">KZ 0,00</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon expenses">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="8" y1="12" x2="16" y2="12"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Despesas</span>
+                                    <span class="stat-value" id="stat-expenses">KZ 0,00</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon profit">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/>
+                                        <polyline points="17,6 23,6 23,12"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Lucro</span>
+                                    <span class="stat-value" id="stat-profit">KZ 0,00</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon sales">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="9" cy="21" r="1"/>
+                                        <circle cx="20" cy="21" r="1"/>
+                                        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                                    </svg>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Vendas</span>
+                                    <span class="stat-value" id="stat-sales">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="charts-row">
+                            <div class="chart-card">
+                                <h3>Receitas vs Despesas</h3>
+                                <canvas id="revenue-expenses-chart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Produtos Mais Vendidos</h3>
+                                <canvas id="top-products-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="recent-section">
+                            <div class="section-header">
+                                <h3>Vendas Recentes</h3>
+                                <a href="#" data-page="sales" class="btn-link">Ver todas</a>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Cliente</th>
+                                            <th>Produtos</th>
+                                            <th>Total</th>
+                                            <th>Data</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-sales-body">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Page -->
+                <div id="page-products" class="page">
+                    <div class="page-header">
+                        <h2>Produtos</h2>
+                        <div style="display:flex;gap:0.5rem;">
+                            <button class="btn btn-secondary" id="import-product-btn" title="Importar do Excel">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Importar
+                            </button>
+                            <button class="btn btn-secondary" id="export-inventory-pdf-btn" title="Exportar Inventário PDF">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                                Exportar PDF
+                            </button>
+                            <button class="btn btn-primary" id="new-product-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Novo Produto
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Categoria</th>
+                                    <th>Preço Custo</th>
+                                    <th>Preço Venda</th>
+                                    <th>Estoque</th>
+                                    <th>Margem</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sales Page -->
+                <div id="page-sales" class="page">
+                    <div class="page-header">
+                        <h2>Vendas</h2>
+                        <button class="btn btn-primary" id="new-sale-page-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Nova Venda
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Itens</th>
+                                    <th>Total</th>
+                                    <th>Custo</th>
+                                    <th>Lucro</th>
+                                    <th>Data</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Expenses Page -->
+                <div id="page-expenses" class="page">
+                    <div class="page-header">
+                        <h2>Despesas</h2>
+                        <button class="btn btn-primary" id="new-expense-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Nova Despesa
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Valor</th>
+                                    <th>Data</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenses-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="page-reports" class="page">
+                    <div class="page-header">
+                        <h2>Relatórios</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="export-pdf-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                                Exportar PDF
+                            </button>
+                            <button class="btn btn-secondary" id="export-csv-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Exportar CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="reports-filters">
+                        <div class="filter-group">
+                            <label>Data Inicial</label>
+                            <input type="date" id="report-start-date" class="form-input">
+                        </div>
+                        <div class="filter-group">
+                            <label>Data Final</label>
+                            <input type="date" id="report-end-date" class="form-input">
+                        </div>
+                        <div class="filter-group">
+                            <label>Tipo de Relatório</label>
+                            <select id="report-type" class="form-select">
+                                <option value="financial">Financeiro</option>
+                                <option value="sales">Vendas</option>
+                                <option value="inventory">Estoque</option>
+                                <option value="profit">Lucro</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="generate-report-btn">Gerar Relatório</button>
+                    </div>
+                    <div class="reports-preview" id="reports-preview">
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="20" x2="18" y2="10"/>
+                                <line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                            <p>Selecione as opções acima e clique em "Gerar Relatório"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Page -->
+                <div id="page-users" class="page">
+                    <div class="page-header">
+                        <h2>Gerenciamento de Usuários</h2>
+                        <button class="btn btn-primary" id="new-user-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Novo Usuário
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Usuário</th>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>Perfil</th>
+                                    <th>Último Login</th>
+                                    <th>Status</th>
+                                    <th>Assinatura</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Logs Page -->
+                <div id="page-logs" class="page">
+                    <div class="page-header">
+                        <h2>Registro de Alterações</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="export-logs-csv-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                CSV
+                            </button>
+                            <button class="btn btn-secondary" id="export-logs-pdf-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                                PDF
+                            </button>
+                            <button class="btn btn-danger" id="clear-logs-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3,6 5,6 21,6"/>
+                                    <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                </svg>
+                                Limpar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="logs-filters">
+                        <div class="filter-group">
+                            <label>Tipo</label>
+                            <select id="log-type-filter" class="form-select">
+                                <option value="all">Todos os tipos</option>
+                                <option value="create">Criação</option>
+                                <option value="edit">Edição</option>
+                                <option value="delete">Exclusão</option>
+                                <option value="login">Login</option>
+                                <option value="system">Sistema</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Módulo</label>
+                            <select id="log-module-filter" class="form-select">
+                                <option value="all">Todos os módulos</option>
+                                <option value="products">Produtos</option>
+                                <option value="sales">Vendas</option>
+                                <option value="expenses">Despesas</option>
+                                <option value="users">Usuários</option>
+                                <option value="system">Sistema</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Data/Hora</th>
+                                    <th>Tipo</th>
+                                    <th>Módulo</th>
+                                    <th>Usuário</th>
+                                    <th>Descrição</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav id="mobile-nav" class="mobile-nav hidden">
+            <a href="#" data-page="dashboard" class="mobile-nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" data-page="sales" class="mobile-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                </svg>
+                <span>Vendas</span>
+            </a>
+            <a href="#" data-page="products" class="mobile-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+                </svg>
+                <span>Produtos</span>
+            </a>
+            <a href="#" data-page="expenses" class="mobile-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                </svg>
+                <span>Despesas</span>
+            </a>
+            <a href="#" data-page="users" class="mobile-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                </svg>
+                <span>Usuários</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <!-- Product Modal -->
+        <div id="product-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3 id="product-modal-title">Novo Produto</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="product-form" class="modal-body">
+                <input type="hidden" id="product-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-code">Código</label>
+                        <input type="text" id="product-code" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">Categoria</label>
+                        <select id="product-category" class="form-select" required>
+                            <option value="">Selecione...</option>
+                            <option value="eletronicos">Eletrônicos</option>
+                            <option value="roupas">Roupas</option>
+                            <option value="alimentos">Alimentos</option>
+                            <option value="bebidas">Bebidas</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="product-name">Nome do Produto</label>
+                    <input type="text" id="product-name" class="form-input" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-cost">Preço de Custo (KZ)</label>
+                        <input type="number" id="product-cost" class="form-input" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Preço de Venda (KZ)</label>
+                        <input type="number" id="product-price" class="form-input" step="0.01" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-stock">Quantidade em Estoque</label>
+                        <input type="number" id="product-stock" class="form-input" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Margem de Lucro</label>
+                        <div id="product-margin" class="margin-display">0%</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Descrição</label>
+                    <textarea id="product-description" class="form-textarea" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Import Products Modal -->
+        <div id="import-products-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>Importar Produtos</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="import-info">
+                    <p><strong>Instruções de Importação:</strong></p>
+                    <ul style="margin: 0.5rem 0 0.5rem 1.5rem; color: #6B7280; font-size: 0.875rem;">
+                        <li>O arquivo deve estar no formato Excel (.xlsx) ou CSV</li>
+                        <li>As colunas devem seguir o modelo: <strong>Código, Nome, Categoria, Custo, Preço, Estoque, Descrição</strong></li>
+                        <li>Os valores devem ser separados por vírgulas ou tabulações</li>
+                        <li> categorical values: eletronicos, roupas, alimentos, bebidas, outros</li>
+                    </ul>
+                    <div class="import-actions" style="display:flex;gap:1rem;margin-top:1rem;">
+                        <button type="button" class="btn btn-secondary" id="download-template-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;vertical-align:middle;margin-right:0.25rem;">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Baixar Modelo
+                        </button>
+                        <label for="import-file" class="btn btn-primary" style="cursor:pointer;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;vertical-align:middle;margin-right:0.25rem;">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Selecionar Arquivo
+                            <input type="file" id="import-file" accept=".xlsx,.csv" style="display:none;">
+                        </label>
+                    </div>
+                    <div id="import-file-info" style="margin-top:1rem;font-size:0.875rem;"></div>
+                </div>
+                <div id="import-preview" style="margin-top:1rem;display:none;">
+                    <h4 style="margin-bottom:0.5rem;">Pré-visualização (<span id="import-count">0</span> produtos)</h4>
+                    <div class="table-container" style="max-height:200px;overflow-y:auto;">
+                        <table class="data-table" id="import-preview-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nome</th>
+                                    <th>Categoria</th>
+                                    <th>Custo</th>
+                                    <th>Preço</th>
+                                    <th>Estoque</th>
+                                </tr>
+                            </thead>
+                            <tbody id="import-preview-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="import-progress" style="margin-top:1rem;display:none;">
+                    <div class="progress-bar">
+                        <div id="import-progress-bar" class="progress-fill" style="width:0%;"></div>
+                    </div>
+                    <p id="import-progress-text" style="margin-top:0.5rem;font-size:0.875rem;color:#6B7280;">Importando...</p>
+                </div>
+                <div class="modal-footer" id="import-modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="confirm-import-btn" disabled>Importar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sale Modal -->
+        <div id="sale-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>Nova Venda</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="sale-form" class="modal-body">
+                <div class="form-group">
+                    <label for="sale-customer">Cliente</label>
+                    <input type="text" id="sale-customer" class="form-input" placeholder="Nome do cliente">
+                </div>
+                <div class="sale-items-section">
+                    <label>Produtos</label>
+                    <div class="sale-item-row">
+                        <select id="sale-product-select" class="form-select">
+                            <option value="">Selecione um produto...</option>
+                        </select>
+                        <input type="number" id="sale-quantity" class="form-input" value="1" min="1">
+                        <button type="button" id="add-sale-item" class="btn btn-secondary">+</button>
+                    </div>
+                </div>
+                <div class="sale-items-list" id="sale-items-list">
+                    <!-- Items added here -->
+                </div>
+                <div class="sale-total">
+                    <span>Total:</span>
+                    <span id="sale-total-amount">KZ 0,00</span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Finalizar Venda</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Expense Modal -->
+        <div id="expense-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3 id="expense-modal-title">Nova Despesa</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="expense-form" class="modal-body">
+                <input type="hidden" id="expense-id">
+                <div class="form-group">
+                    <label for="expense-description">Descrição</label>
+                    <input type="text" id="expense-description" class="form-input" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expense-category">Categoria</label>
+                        <select id="expense-category" class="form-select" required>
+                            <option value="">Selecione...</option>
+                            <option value="aluguel">Aluguel</option>
+                            <option value="salarios">Salários</option>
+                            <option value="fornecedores">Fornecedores</option>
+                            <option value="utilidades">Utilidades</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-date">Data</label>
+                        <input type="date" id="expense-date" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expense-value">Valor (KZ)</label>
+                        <input type="number" id="expense-value" class="form-input" step="0.01" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="expense-notes">Observações</label>
+                    <textarea id="expense-notes" class="form-textarea" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- User Modal -->
+        <div id="user-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3 id="user-modal-title">Novo Usuário</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="user-form" class="modal-body">
+                <input type="hidden" id="user-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="user-username">Username</label>
+                        <input type="text" id="user-username" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-profile">Perfil de Acesso</label>
+                        <select id="user-profile" class="form-select" required>
+                            <option value="">Selecione...</option>
+                            <option value="administrador">Administrador</option>
+                            <option value="gerente">Gerente</option>
+                            <option value="operador">Operador</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="user-name">Nome Completo</label>
+                    <input type="text" id="user-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-email">Email</label>
+                    <input type="email" id="user-email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-password">Senha <span id="password-hint">(obrigatório para novos usuários)</span></label>
+                    <input type="password" id="user-password" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Permissões</label>
+                    <div class="permissions-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permission" value="view_reports" checked> Ver Relatórios
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permission" value="manage_products"> Gerenciar Produtos
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permission" value="create_sales"> Criar Vendas
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permission" value="manage_sales"> Gerenciar Vendas (todas)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permission" value="manage_expenses"> Gerenciar Despesas
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permission" value="manage_users"> Gerenciar Usuários
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="permission" value="manage_settings"> Configurações e Logs
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sale Details Modal -->
+        <div id="sale-details-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>Detalhes da Venda</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="sale-details-content">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary modal-close-btn">Fechar</button>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>Sucesso!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body success-message">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <p id="success-message-text">Venda realizada com sucesso!</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary modal-close-btn">Fechar</button>
+            </div>
+        </div>
+
+        <!-- Invoice Modal -->
+        <div id="invoice-modal" class="modal hidden" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3>Comprovativo de Venda</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="invoice-content">
+                <div class="invoice-header">
+                    <div class="invoice-logo">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="48" rx="12" fill="#4F46E5"/>
+                            <path d="M14 16h20v4H14v-4zm0 6h20v4H14v-4zm0 6h14v4H14v-4z" fill="white"/>
+                            <circle cx="34" cy="34" r="10" fill="#10B981"/>
+                            <path d="M32 34l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h2>SG Pro</h2>
+                    <p class="invoice-subtitle">Sistema de Gestão Professional</p>
+                </div>
+                <div class="invoice-meta">
+                    <div class="invoice-meta-row">
+                        <span>Nº Fatura:</span>
+                        <strong id="invoice-number">#0001</strong>
+                    </div>
+                    <div class="invoice-meta-row">
+                        <span>Data:</span>
+                        <strong id="invoice-date">01/01/2024</strong>
+                    </div>
+                    <div class="invoice-meta-row">
+                        <span>Hora:</span>
+                        <strong id="invoice-time">12:00</strong>
+                    </div>
+                    <div class="invoice-meta-row">
+                        <span>Cliente:</span>
+                        <strong id="invoice-customer">Consumidor Final</strong>
+                    </div>
+                    <div class="invoice-meta-row">
+                        <span>Operador:</span>
+                        <strong id="invoice-operator">Admin</strong>
+                    </div>
+                </div>
+                <div class="invoice-items">
+                    <div class="invoice-items-header">
+                        <span class="item-name">Produto</span>
+                        <span class="item-qty">Qtd</span>
+                        <span class="item-price">Preço</span>
+                        <span class="item-total">Total</span>
+                    </div>
+                    <div class="invoice-items-body" id="invoice-items-list"></div>
+                </div>
+                <div class="invoice-totals">
+                    <div class="invoice-total-row">
+                        <span>Subtotal:</span>
+                        <span id="invoice-subtotal">KZ 0,00</span>
+                    </div>
+                    <div class="invoice-total-row invoice-grand-total">
+                        <span>Total a Pagar:</span>
+                        <span id="invoice-total">KZ 0,00</span>
+                    </div>
+                </div>
+                <div class="invoice-footer-text">
+                    <p>Obrigado pela sua compra!</p>
+                    <p class="invoice-small">Este documento serve como comprovativo de venda.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-close-btn">Fechar</button>
+                <button type="button" class="btn btn-success" id="download-invoice-pdf">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <polyline points="9,15 12,18 15,15"/>
+                    </svg>
+                    Baixar PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Backup/Sync Modal -->
+        <div id="backup-modal" class="modal hidden" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3>Backup & Sincronização</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="backup-section">
+                    <div class="backup-icon-box backup-export">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="17,8 12,3 7,8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h4>Exportar Backup</h4>
+                    <p>Baixe todos os dados num ficheiro JSON para transferir para outro dispositivo.</p>
+                    <button type="button" class="btn btn-primary btn-block" id="btn-export-backup">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="17,8 12,3 7,8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Exportar Backup
+                    </button>
+                </div>
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--border-color);">
+                <div class="backup-section" id="restore-section">
+                    <div class="backup-icon-box backup-import">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </div>
+                    <h4>Importar Backup</h4>
+                    <p>Restaure dados de um ficheiro de backup.</p>
+                    <input type="file" id="backup-file-input" accept=".json" style="display:none;">
+                    <button type="button" class="btn btn-secondary btn-block" id="btn-select-backup">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                        </svg>
+                        Selecionar Ficheiro
+                    </button>
+                    <div id="backup-file-info" class="backup-file-info hidden">
+                        <span id="backup-file-name"></span>
+                        <span id="backup-file-date"></span>
+                    </div>
+                    <div id="restore-options" class="restore-options hidden">
+                        <p class="restore-warning">Como deseja restaurar os dados?</p>
+                        <div class="restore-buttons">
+                            <button type="button" class="btn btn-success" id="btn-restore-merge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                                Juntar Dados
+                            </button>
+                            <button type="button" class="btn btn-warning" id="btn-restore-replace">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;">
+                                    <polyline points="1,4 1,10 7,10"/>
+                                    <path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+                                </svg>
+                                Substituir Tudo
+                            </button>
+                        </div>
+                        <p class="restore-hint merge-hint">Adiciona dados do backup sem apagar dados locais.</p>
+                        <p class="restore-hint replace-hint">Apaga todos os dados locais e usa apenas o backup.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-close-btn">Fechar</button>
+            </div>
+        </div>
+
+        <!-- Subscription Management Modal -->
+        <div id="subscription-modal" class="modal hidden">
+            <div class="modal-header">
+                <h3>Gerenciar Assinatura</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="subscription-form" class="modal-body">
+                <input type="hidden" id="subscription-user-id">
+                <div class="form-group">
+                    <label>Utilizador</label>
+                    <input type="text" id="subscription-username" class="form-input" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Perfil</label>
+                    <input type="text" id="subscription-user-profile" class="form-input" readonly>
+                </div>
+                <div class="subscription-form-row">
+                    <div class="form-group">
+                        <label for="subscription-start-date">Data de Início</label>
+                        <input type="date" id="subscription-start-date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subscription-end-date">Data de Validade</label>
+                        <input type="date" id="subscription-end-date" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subscription-grace-period">Período de Graça (dias)</label>
+                    <input type="number" id="subscription-grace-period" class="form-input" min="0" max="30" value="3">
+                </div>
+                <div class="subscription-days-display">
+                    <div class="days-number" id="subscription-days-remaining">30</div>
+                    <div class="days-label">dias restantes</div>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="subscription-disable"> Desativar limite de acesso (acesso permanente)
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Install Prompt -->
+    <div id="install-prompt" class="install-prompt hidden">
+        <div class="install-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="7,10 12,15 17,10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <div class="install-text">
+                <strong>Instalar SG Pro</strong>
+                <span>Adicione à tela inicial para acesso rápido</span>
+            </div>
+            <div class="install-actions">
+                <button id="install-btn" class="btn btn-primary btn-sm">Instalar</button>
+                <button id="dismiss-install" class="btn btn-secondary btn-sm">Agora não</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Register Service Worker with relative path for GitHub Pages compatibility
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', async () => {
+                try {
+                    const reg = await navigator.serviceWorker.register('./sw.js', {
+                        scope: './'
+                    });
+                    console.log('Service Worker registered:', reg.scope);
+                    
+                    // Check for updates
+                    reg.addEventListener('updatefound', () => {
+                        const newWorker = reg.installing;
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                console.log('New Service Worker available');
+                                // Optionally prompt user to refresh
+                            }
+                        });
+                    });
+                    
+                    // Force update check on page load
+                    reg.update();
+                } catch (err) {
+                    console.log('Service Worker registration failed:', err);
+                }
+            });
+
+            // Handle controller change (new SW activated)
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                console.log('Service Worker controller changed');
+            });
+        }
+    </script>
+
+    <!-- Subscription Lock Screen -->
+    <div id="subscription-lock-screen" class="subscription-lock-screen hidden">
+        <div class="lock-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+            <h2>Acesso Bloqueado</h2>
+            <p id="subscription-lock-message">A sua assinatura expirou.</p>
+            <button class="btn btn-primary" onclick="app.logout()">Sair</button>
+        </div>
+    </div>
+</body>
+</html>
